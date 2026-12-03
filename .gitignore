@@ -1,0 +1,16 @@
+# Binários compilados
+a.out
+editor
+*.o
+*.obj
+*.exe
+*.out
+*.dSYM/
+
+# macOS
+.DS_Store
+
+# IDEs / editores
+.vscode/
+.idea/
+*.swp
