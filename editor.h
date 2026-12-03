@@ -16,14 +16,14 @@ Editor      *moverParaCima(Editor *editor);
 Editor      *moverParaBaixo(Editor *editor);
 Editor      *trocarLinhasCima(Editor *editor);
 Editor      *trocarLinhaBaixo(Editor *editor);
-Historico   *adicionarHistorico(Editor *editor);
+Historico   *adicionarHistorico(Historico *h, Editor *editor);
 
 // Funções principais
 Editor  *initEditor(void);
-Editor  *inserirNovaLinha(Editor *editor, Historico *historico);
+Editor  *inserirNovaLinha(Editor *editor, Historico **historico);
 Editor  *moverCursor(Editor *editor);
-Editor  *editarLinha(Editor *editor, char *texto);
-Editor  *apagarLinha(Editor *editor, Historico *historico);
+Editor  *editarLinha(Editor *editor);
+Editor  *apagarLinha(Editor *editor, Historico **historico);
 Editor  *trocarLinhas(Editor *editor);
 Editor  *duplicarLinha(Editor *editor);
 Editor  *defaser(Editor *editor, Historico *historico);

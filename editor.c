@@ -9,12 +9,21 @@ typedef struct editor
 
 typedef struct ht
 {
-    Editor      *hitorico;
+    Editor      *versao;
     Historico   *prox;
 } Historico;
 
-
-Editor *inserirNovaLinaAntes(Editor *editor, char *texto) {
+Historico   *adicionarHistorico(Historico *h, Editor *editor){
+    Historico *novo = (Historico *)malloc(sizeof(Historico));
+    if (!novo) {
+        printf("Erro ao alocar memoria!\n");
+        return h;
+    }
+    novo->versao=editor;
+    novo->prox=h;
+    return novo;
+}
+Editor *inserirNovaLinhaAntes(Editor *editor, char *texto) {
     Editor *novo = (Editor *)malloc(sizeof(Editor));
     if (!novo) {
         printf("Erro ao alocar memoria!\n");
@@ -38,7 +47,7 @@ Editor *inserirNovaLinaAntes(Editor *editor, char *texto) {
     return editor;
 }
 
-Editor *inserirNovaLinhaDepis(Editor *editor, char *texto){
+Editor *inserirNovaLinhaDepois(Editor *editor, char *texto){
     Editor *novo = (Editor *)malloc(sizeof(Editor));
     if (!novo) {
         printf("Erro ao alocar memoria!\n");
@@ -48,7 +57,6 @@ Editor *inserirNovaLinhaDepis(Editor *editor, char *texto){
     if (editor==NULL) {
         novo->prox= NULL;
         novo->ant = NULL;
-        editor = novo;
     }
     else if (editor->prox == NULL) {
         editor->prox = novo;
@@ -61,11 +69,12 @@ Editor *inserirNovaLinhaDepis(Editor *editor, char *texto){
         editor->prox->ant = novo;
         editor->prox = novo;
     }
+    editor = novo;
     return editor;
 }
 
 
-Editor *inserirNovaLinha(Editor *editor, Historico *historico) {
+Editor *inserirNovaLinha(Editor *editor, Historico **historico) {
     (void)historico;
     char texto[1001];
     int op=0;
@@ -78,12 +87,12 @@ Editor *inserirNovaLinha(Editor *editor, Historico *historico) {
     switch (op)
     {
         case 1:
-            printf("Digite o texo: ");
+            printf("Digite o texto: ");
             scanf(" %1000[^\n]", texto);
-            editor = inserirNovaLinaAntes(editor, texto);
+            editor = inserirNovaLinhaAntes(editor, texto);
             break;
         case 2:
-            printf("Digite o texo: ");
+            printf("Digite o texto: ");
             scanf(" %1000[^\n]", texto);
             editor = inserirNovaLinhaDepois(editor, texto);
             break;
@@ -91,10 +100,42 @@ Editor *inserirNovaLinha(Editor *editor, Historico *historico) {
             printf("Opcao Invalida!\n");
             return editor;
     }
-    historico = adicionarHistorico(editor);
+    *historico = adicionarHistorico(*historico, editor);
     return editor;
 }
 
+Editor  *apagarLinha(Editor *editor, Historico **historico){
+    if(!editor){
+        printf("ERRO: Nenhuma linha existe ou foi selecionada.");
+    }else{
+        Editor *aux=editor;
+        if(editor->ant){
+            editor=editor->ant;
+            editor->prox=aux->prox;
+        }
+        else editor=editor->prox;
+        free(aux);
+        *historico = adicionarHistorico(*historico, editor);
+        printf("Linha apagada com sucesso!\n");
+    }
+    return editor;
+}
+Editor  *editarLinha(Editor *editor){
+    if(!editor){
+        printf("ERRO: Nenhuma linha existe ou foi selecionada.");
+    }else{
+        char texto[1001];
+        printf("Digite o novo texto: ");
+        scanf(" %1000[^\n]", texto);
+        if(texto==NULL)
+            printf("ERRO: Texto inválido.");
+        else{
+            editor->texto = strdup(texto);;
+            printf("Linha editada com sucesso!\n");
+        }
+    }
+    return editor;
+}
 void    apresentar(Editor *editor) {
     Editor *aux = editor;
     while (aux != NULL && aux->ant != NULL) aux = aux->ant;
@@ -114,7 +155,7 @@ void    apresentar(Editor *editor) {
 //     Editor *initEditor(void) {
 //         return NULL;
 //     }
-Editor *initEditor(void) {
+Editor *initEditor() {
     Editor *editor = NULL;
     editor->texto = NULL;
     return editor;
