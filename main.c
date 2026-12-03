@@ -1,9 +1,8 @@
 #include "editor.h"
 
 int main(void) {
-    Editor  *editor = initEditor();
-    // CMD     *cmd = initCmd();
-    int     index = 0;
+    Editor      *editor = initEditor();
+    Historico   *historico = NULL;
     int     op=0;
 
     do {
@@ -21,7 +20,7 @@ int main(void) {
         switch (op)
         {
         case 1:
-            editor = inserirNovaLinha(editor, &index);
+            editor = inserirNovaLinha(editor, historico);
             break;
         // case 2:
         //     editor = moverCursor(editor);
@@ -57,6 +56,5 @@ int main(void) {
         }
     } while (op != 8);
     editor = NULL;
-    // cmd = NULL;
     return 0;
 }
