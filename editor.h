@@ -5,27 +5,29 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct cmd CMD;
+typedef struct ht Historico;
 typedef struct editor Editor;
 
 
-// Funções principais
-Editor *inserirNovaLinaAntes(Editor *editor, char *texto, int *index);
-Editor *inserirNovaLinhaDepis(Editor *editor, char *texto, int *index);
-Editor *moverParaCima(Editor *editor);
-Editor *moverParaBaixo(Editor *editor);
-Editor *apagarLinha(Editor *editor, CMD *cmd, int *index);
-Editor *editarLinha(Editor *editor, char *texto);
-Editor *duplicarLinha(Editor *editor);
-Editor *trocarLinasCima(Editor *editor);
-Editor *trocarLinhaBaixo(Editor *editor);
-Editor *defaser(Editor *editor, CMD *cmd, int *index);
+// Funções auxilizares
+Editor      *inserirNovaLinhaAntes(Editor *editor, char *texto);
+Editor      *inserirNovaLinhaDepois(Editor *editor, char *texto);
+Editor      *moverParaCima(Editor *editor);
+Editor      *moverParaBaixo(Editor *editor);
+Editor      *trocarLinhasCima(Editor *editor);
+Editor      *trocarLinhaBaixo(Editor *editor);
+Historico   *adicionarHistorico(Editor *editor);
 
-// Funções auxiliares
+// Funções principais
 Editor  *initEditor(void);
-Editor  *inserirNovaLinha(Editor *editor, int *index);
+Editor  *inserirNovaLinha(Editor *editor, Historico *historico);
 Editor  *moverCursor(Editor *editor);
+Editor  *editarLinha(Editor *editor, char *texto);
+Editor  *apagarLinha(Editor *editor, Historico *historico);
+Editor  *trocarLinhas(Editor *editor);
+Editor  *duplicarLinha(Editor *editor);
+Editor  *defaser(Editor *editor, Historico *historico);
+void    remover(Editor *editor, Historico *historico);
 void    apresentar(Editor *editor);
-void    remover(Editor *editor, CMD *cmd);
 
 #endif
