@@ -2,15 +2,15 @@
 
 Editor de texto em linha de comandos, escrito em C, para o TP1 da disciplina de Estruturas de Dados (EINF2).
 
-As linhas do texto são guardadas numa **lista duplamente ligada**. Cada nó tem o texto da linha, o número da linha e ligações para a linha anterior e a seguinte. Há também uma **pilha de comandos** (`CMD`), que vai servir para implementar a opção *Desfazer*.
+As linhas do texto são guardadas numa **lista duplamente ligada**. Cada nó tem o texto da linha, o número da linha e ligações para a linha anterior e a seguinte. Há também uma **pilha de comandos** (`CMD`), que vai servir para implementar a opção _Desfazer_.
 
 ## Estrutura do projeto
 
-| Ficheiro   | Conteúdo                                                        |
-|------------|-----------------------------------------------------------------|
-| `main.c`   | Menu principal e ciclo de interação com o utilizador            |
-| `editor.h` | Tipos (`Editor`, `CMD`) e protótipos das funções                |
-| `editor.c` | Estruturas de dados e implementação das operações do editor     |
+| Ficheiro   | Conteúdo                                                    |
+| ---------- | ----------------------------------------------------------- |
+| `main.c`   | Menu principal e ciclo de interação com o utilizador        |
+| `editor.h` | Tipos (`Editor`, `CMD`) e protótipos das funções            |
+| `editor.c` | Estruturas de dados e implementação das operações do editor |
 
 ## Compilar e executar
 
@@ -21,16 +21,16 @@ gcc -Wall -Wextra -o editor main.c editor.c
 
 ## Funcionalidades
 
-| Opção | Operação           | Estado            |
-|:-----:|--------------------|-------------------|
-| 1     | Inserir nova linha (antes / depois da linha atual) | Em desenvolvimento |
-| 2     | Mover cursor       | Por implementar   |
-| 3     | Apagar linha       | Por implementar   |
-| 4     | Duplicar linha     | Por implementar   |
-| 5     | Trocar linha       | Por implementar   |
-| 6     | Desfazer           | Por implementar   |
-| 7     | Apresentar         | Implementado      |
-| 8     | Sair               | Implementado      |
+| Opção | Operação                                           | Estado             |
+| :---: | -------------------------------------------------- | ------------------ |
+|   1   | Inserir nova linha (antes / depois da linha atual) | Em desenvolvimento |
+|   2   | Mover cursor                                       | Por implementar    |
+|   3   | Apagar linha                                       | Por implementar    |
+|   4   | Duplicar linha                                     | Por implementar    |
+|   5   | Trocar linha                                       | Por implementar    |
+|   6   | Desfazer                                           | Por implementar    |
+|   7   | Apresentar                                         | Implementado       |
+|   8   | Sair                                               | Implementado       |
 
 ## Estruturas de dados
 
@@ -54,6 +54,6 @@ typedef struct cmd {
 
 O código tem comentários `[CORRIGIR]` nos pontos que ainda têm erros conhecidos, cada um com a correção proposta:
 
-- `initEditor` acede a um ponteiro `NULL` e o programa termina com *segfault*.
+- `initEditor` acede a um ponteiro `NULL` e o programa termina com _segfault_.
 - As ligações da inserção a meio da lista estão incompletas.
 - Falta o `case 8` no menu, por isso a opção Sair mostra "Opção inválida".
