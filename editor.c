@@ -194,9 +194,11 @@ Editor  *apagarLinha(Editor *editor, Historico **historico){
         if(editor->ant) {
             editor = editor->ant;
             editor->prox = aux->prox;
-        }
-        else  editor = editor->prox;
-        editor->prox->ant = editor->ant;
+            if(aux->prox)  aux->prox->ant = editor;
+        } else if(editor->prox){
+            editor->prox->ant = editor->ant;
+            editor = editor->prox;
+        }else editor=NULL;
         free(aux->texto);
         free(aux);
         printf(LIMPAR);
