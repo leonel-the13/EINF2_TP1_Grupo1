@@ -47,6 +47,7 @@ int main(void) {
         case 9:
             printf("Saindo...\n");
             // remover(editor, cmd);
+            break;
         default:
             printf("Opcao inválida\n");
             break;

@@ -38,7 +38,7 @@ static void removerHistorico(Historico *h) {
 }
 
 Editor *desfazer(Editor *editor, Historico **historico) {
-    if(!historico && !*historico) {
+    if(!historico || !*historico) {
         printf("Nao existe nenhuma historico na fila.\n_");
         return NULL;
     }
@@ -55,7 +55,6 @@ Editor *desfazer(Editor *editor, Historico **historico) {
 Historico   *adicionarHistorico(Historico *h, Editor *editor)
 {
     if (!editor) return h;
-    printf("chegou aquio o cabrao!\n");
     Historico *novo = (Historico *)malloc(sizeof(Historico));
     if (!novo) {
         printf("Erro ao alocar memoria!\n");
@@ -176,6 +175,8 @@ Editor  *apagarLinha(Editor *editor, Historico **historico){
             editor->prox = aux->prox;
         }
         else  editor = editor->prox;
+        editor->prox->ant = editor->ant;
+        free(aux->texto);
         free(aux);
         printf("Linha apagada com sucesso!\n");
     }
