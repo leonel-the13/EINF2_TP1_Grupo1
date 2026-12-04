@@ -13,6 +13,10 @@ typedef struct ht
     Historico   *prox;
 } Historico;
 
+void mensagem(char *cor, char *msg) {
+    printf("%s%s%s", cor, msg, REPOR);
+}
+
 static void removerEditor(Editor *editor) {
     Editor *aux = editor;
     if (!editor) return;
@@ -37,9 +41,16 @@ static void removerHistorico(Historico *h) {
     }
 }
 
+int remover(Editor **editor, Historico **h) {
+    removerHistorico(*h);
+    removerEditor(*editor);
+    return 0;
+}
+
 Editor *desfazer(Editor *editor, Historico **historico) {
     if(!historico || !*historico) {
-        printf("Nao existe nenhuma historico na fila.\n_");
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Nao existe nenhuma historico na fila.\n");
         return NULL;
     }
     Historico *aux = *historico;
@@ -47,6 +58,8 @@ Editor *desfazer(Editor *editor, Historico **historico) {
     removerEditor(editor);
     Editor *restuarado = aux->versao;
     free(aux);
+    printf(LIMPAR);
+    mensagem(VERDE, "SUCESSO: Acao desfeita com sucesso!\n");
     return restuarado;
 }
 
@@ -57,7 +70,8 @@ Historico   *adicionarHistorico(Historico *h, Editor *editor)
     if (!editor) return h;
     Historico *novo = (Historico *)malloc(sizeof(Historico));
     if (!novo) {
-        printf("Erro ao alocar memoria!\n");
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Erro ao alocar memoria!\n");
         return h;
     }
     novo->versao = NULL;
@@ -69,7 +83,8 @@ Historico   *adicionarHistorico(Historico *h, Editor *editor)
     while (aux != NULL) {
         Editor *novoEditor = (Editor *)malloc(sizeof(Editor));
         if (!novo) {
-            printf("Erro ao alocar memoria!\n");
+            printf(LIMPAR);
+            mensagem(VERMELHO, "ERRO: Erro ao alocar memoria!\n");
             return novo;
         }
         
@@ -87,7 +102,8 @@ Historico   *adicionarHistorico(Historico *h, Editor *editor)
 Editor *inserirNovaLinhaAntes(Editor *editor, char *texto) {
     Editor *novo = (Editor *)malloc(sizeof(Editor));
     if (!novo) {
-        printf("Erro ao alocar memoria!\n");
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Erro ao alocar memoria!\n");
         return editor;
     }
     novo->texto = strdup(texto);
@@ -112,7 +128,8 @@ Editor *inserirNovaLinhaAntes(Editor *editor, char *texto) {
 Editor *inserirNovaLinhaDepois(Editor *editor, char *texto){
     Editor *novo = (Editor *)malloc(sizeof(Editor));
     if (!novo) {
-        printf("Erro ao alocar memoria!\n");
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Erro ao alocar memoria!\n");
         return editor;
     }
     novo->texto = strdup(texto);
@@ -139,10 +156,10 @@ Editor *inserirNovaLinhaDepois(Editor *editor, char *texto){
 Editor *inserirNovaLinha(Editor *editor, Historico **historico) {
     char texto[1001];
     int op=0;
-    printf("\t========== INSERIR NOVA LINHA =========\n\n");
-    printf("1 - Antes.\n");
-    printf("2 - Depois.\n");
-    printf("Escolha uma opcao: ");
+    mensagem(AZUL, "\t========== INSERIR NOVA LINHA =========\n\n");
+    mensagem(BRANCO, "1 - Antes.\n");
+    mensagem(BRANCO, "2 - Depois.\n");
+    mensagem(BRANCO, "Escolha uma opcao: ");
     scanf("%d", &op);
     *historico = adicionarHistorico(*historico, editor);
     switch (op)
@@ -158,14 +175,18 @@ Editor *inserirNovaLinha(Editor *editor, Historico **historico) {
             editor = inserirNovaLinhaDepois(editor, texto);
             break;
         default:
-            printf("Opcao Invalida!\n");
+            printf(LIMPAR);
+            mensagem(VERMELHO, "ERRO: Opcao Invalida!\n");
             return editor;
     }
+    printf(LIMPAR);
+    mensagem(VERDE, "SUCESSO: Linha incerida com sucesso\n");
     return editor;
 }
 
 Editor  *apagarLinha(Editor *editor, Historico **historico){
-    if(!editor){
+    if(!editor) {
+        printf(LIMPAR);
         printf("ERRO: Nenhuma linha existe ou foi selecionada.");
     }else{
         *historico = adicionarHistorico(*historico, editor);
@@ -178,24 +199,30 @@ Editor  *apagarLinha(Editor *editor, Historico **historico){
         editor->prox->ant = editor->ant;
         free(aux->texto);
         free(aux);
-        printf("Linha apagada com sucesso!\n");
+        printf(LIMPAR);
+        mensagem(VERDE, "SUCESSO: Linha apagada com sucesso!\n");
     }
     return editor;
 }
 Editor  *editarLinha(Editor *editor){
-    if(!editor) printf("ERRO: Nenhuma linha existe ou foi selecionada.");
+    if(!editor) {
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Nenhuma linha existe ou foi selecionada.\n");
+    }
     else{
         char texto[1001];
         printf("Digite o novo texto: ");
         scanf(" %1000[^\n]", texto);
         editor->texto = strdup(texto);
-        printf("Linha editada com sucesso!\n");
+        printf(LIMPAR);
+        mensagem(VERDE, "SUCESSO: Linha editada com sucesso!\n");
     }
     return editor;
 }
 Editor  *trocarLinhasCima(Editor *editor){
     if(!editor->ant){
-        printf("ERRO: Não existe nenhuma linha acima para fazer a troca.");
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Não existe nenhuma linha acima para fazer a troca.\n");
     }else{
         Editor *aux=editor->ant;
         if(aux->ant) aux->ant->prox=editor;
@@ -210,7 +237,8 @@ Editor  *trocarLinhasCima(Editor *editor){
 }
 Editor *trocarLinhasBaixo(Editor *editor){
     if(!editor->prox){
-        printf("ERRO: Não existe nenhuma linha abaixo para fazer a troca.");
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Não existe nenhuma linha abaixo para fazer a troca.\n");
     }else{
         Editor *aux=editor->prox;
         if(editor->ant) editor->ant->prox=aux;
@@ -225,13 +253,14 @@ Editor *trocarLinhasBaixo(Editor *editor){
 }
 Editor  *trocarLinhas(Editor *editor){
     if(!editor){
-        printf("ERRO: Nenhuma linha existe ou foi selecionada.");
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Nenhuma linha existe ou foi selecionada.\n");
     }else{
         int op=0;
-        printf("\t========== TROCAR LINHAS =========\n\n");
-        printf("1 - Antes.\n");
-        printf("2 - Depois.\n");
-        printf("Escolha uma opcao: ");
+        mensagem(AZUL,"\t========== TROCAR LINHAS =========\n\n");
+        mensagem(BRANCO, "1 - Antes.\n");
+        mensagem(BRANCO, "2 - Depois.\n");
+        mensagem(BRANCO, "Escolha uma opcao: ");
         scanf("%d", &op);
         
         switch (op)
@@ -243,7 +272,8 @@ Editor  *trocarLinhas(Editor *editor){
                 editor = trocarLinhasBaixo(editor);
                 break;
             default:
-                printf("Opcao Invalida!\n");
+                printf(LIMPAR);
+                mensagem(VERMELHO, "ERRO: Opcao Invalida!\n");
                 return editor;
         }
     }
@@ -256,8 +286,8 @@ void    apresentar(Editor *editor) {
     int i = 1;
     while (aux != NULL)
     {
-        if(aux==editor)  printf("%d || %s\n", i, aux->texto);
-        else  printf("%d | %s\n", i, aux->texto);
+        if(aux==editor)  printf("%s%d | %s%s\n",HILIHGT , i, aux->texto, REPOR);
+        else  printf("%s%d | %s%s\n", BRANCO, i, aux->texto, REPOR);
         i++;
         aux = aux->prox;
     }

@@ -5,6 +5,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+// cores 
+#define REPOR "\033[0m"
+#define LIMPAR "\033c"
+#define VERMELHO "\033[1;31m"
+#define VERDE "\033[1;32m"
+#define AZUL "\033[1;34m"
+#define BRANCO "\033[1;37m"
+#define HILIHGT "\033[1;37;44m"
+
 typedef struct ht Historico;
 typedef struct editor Editor;
 
@@ -26,7 +35,9 @@ Editor  *apagarLinha(Editor *editor, Historico **historico);
 Editor  *trocarLinhas(Editor *editor);
 Editor  *duplicarLinha(Editor *editor);
 Editor  *desfazer(Editor *editor, Historico **historico);
-void    remover(Editor *editor, Historico *historico);
+int     remover(Editor **editor, Historico **historico);
 void    apresentar(Editor *editor);
+
+void    mensagem(char *cor, char *msg);
 
 #endif

@@ -6,17 +6,17 @@ int main(void) {
     int     op=0;
 
     do {
-        printf("\t======== EDITOR DE TEXTO ========\n\n");
-        printf("1 - Inserir nova linha.\n");
-        printf("2 - Mover cursor.\n");
-        printf("3 - Apagar linha.\n");
-        printf("4 - Editar linha.\n");
-        printf("5 - Duplicar linha.\n");
-        printf("6 - Trocar linha.\n");
-        printf("7 - Desfazer.\n");
-        printf("8 - Apresentar.\n");
-        printf("9 - Sair!\n\n");
-        printf("Escolha uma opcao: ");
+        mensagem(AZUL, "\t======== EDITOR DE TEXTO ========\n\n");
+        mensagem(BRANCO, "1 - Inserir nova linha.\n");
+        mensagem(BRANCO, "2 - Mover cursor.\n");
+        mensagem(BRANCO, "3 - Apagar linha.\n");
+        mensagem(BRANCO, "4 - Editar linha.\n");
+        mensagem(BRANCO, "5 - Duplicar linha.\n");
+        mensagem(BRANCO, "6 - Trocar linha.\n");
+        mensagem(BRANCO, "7 - Desfazer.\n");
+        mensagem(BRANCO, "8 - Apresentar.\n");
+        mensagem(BRANCO, "9 - Sair!\n\n");
+        mensagem(BRANCO, "Escolha uma opcao: ");
         scanf("%d", &op);
         switch (op)
         {
@@ -34,8 +34,9 @@ int main(void) {
             break;
         // case 5:
         //     editor = duplicarLinha(editor);
+        // 
         //     break;
-         case 6:
+        case 6:
             editor = trocarLinhas(editor);
             break;
         case 7:
@@ -45,11 +46,12 @@ int main(void) {
             apresentar(editor);
             break;
         case 9:
-            printf("Saindo...\n");
-            // remover(editor, cmd);
+            mensagem(AZUL, "Saindo...\n");
+            exit(remover(&editor, &historico));
             break;
         default:
-            printf("Opcao inválida\n");
+            printf(LIMPAR);
+            mensagem(VERMELHO, "Opcao inválida\n");
             break;
         }
     } while (op != 9);
