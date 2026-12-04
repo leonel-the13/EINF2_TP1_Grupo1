@@ -8,12 +8,12 @@ Para a opção _Desfazer_ existe um **histórico em pilha** (`Historico`). Antes
 
 ## Estrutura do projeto
 
-| Ficheiro     | Conteúdo                                                       |
-| ------------ | -------------------------------------------------------------- |
-| `main.c`     | Menu principal e ciclo de interação com o utilizador           |
-| `editor.h`   | Declaração dos tipos (`Editor`, `Historico`) e das funções     |
-| `editor.c`   | Definição das estruturas e implementação das operações         |
-| `.gitignore` | Ignora binários compilados e ficheiros de IDE/sistema          |
+| Ficheiro     | Conteúdo                                                   |
+| ------------ | ---------------------------------------------------------- |
+| `main.c`     | Menu principal e ciclo de interação com o utilizador       |
+| `editor.h`   | Declaração dos tipos (`Editor`, `Historico`) e das funções |
+| `editor.c`   | Definição das estruturas e implementação das operações     |
+| `.gitignore` | Ignora binários compilados e ficheiros de IDE/sistema      |
 
 ## Compilar e executar
 
@@ -69,15 +69,15 @@ As estruturas estão definidas em `editor.c` e o `editor.h` só as declara (tipo
 
 ## Funções
 
-| Função                                        | Descrição                                                         |
-| --------------------------------------------- | ----------------------------------------------------------------- |
-| `inserirNovaLinha`                            | Pergunta a posição e o texto, guarda o histórico e insere a linha |
-| `inserirNovaLinhaAntes` / `inserirNovaLinhaDepois` | Inserem um nó antes / depois da linha atual                  |
-| `apagarLinha`                                 | Guarda o histórico e remove a linha atual                         |
-| `editarLinha`                                 | Substitui o texto da linha atual                                  |
-| `desfazer`                                    | Repõe a última versão guardada no histórico                       |
-| `adicionarHistorico`                          | Faz uma cópia completa da lista e coloca-a no topo da pilha       |
-| `apresentar`                                  | Mostra todas as linhas, a começar pela primeira                   |
+| Função                                             | Descrição                                                         |
+| -------------------------------------------------- | ----------------------------------------------------------------- |
+| `inserirNovaLinha`                                 | Pergunta a posição e o texto, guarda o histórico e insere a linha |
+| `inserirNovaLinhaAntes` / `inserirNovaLinhaDepois` | Inserem um nó antes / depois da linha atual                       |
+| `apagarLinha`                                      | Guarda o histórico e remove a linha atual                         |
+| `editarLinha`                                      | Substitui o texto da linha atual                                  |
+| `desfazer`                                         | Repõe a última versão guardada no histórico                       |
+| `adicionarHistorico`                               | Faz uma cópia completa da lista e coloca-a no topo da pilha       |
+| `apresentar`                                       | Mostra todas as linhas, a começar pela primeira                   |
 
 Estão declaradas em `editor.h` mas ainda não estão implementadas: `moverCursor`, `moverParaCima`, `moverParaBaixo`, `duplicarLinha`, `trocarLinhas`, `trocarLinhasCima`, `trocarLinhaBaixo` e `remover`.
 
