@@ -121,7 +121,7 @@ Editor *inserirNovaLinhaAntes(Editor *editor, char *texto) {
         editor->ant->prox = novo;
         editor->ant = novo;
     }
-
+    editor = novo;
     return editor;
 }
 
@@ -332,6 +332,10 @@ Editor  *trocarLinhas(Editor *editor){
 
 void    apresentar(Editor *editor) {
     Editor *aux = editor;
+    if(!editor){
+        printf("**Editor vazio.\n");
+        return;
+    }
     while (aux != NULL && aux->ant != NULL) aux = aux->ant;
     int i = 1;
     while (aux != NULL)
@@ -341,4 +345,5 @@ void    apresentar(Editor *editor) {
         i++;
         aux = aux->prox;
     }
+    printf("\n");
 }

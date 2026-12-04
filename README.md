@@ -1,19 +1,14 @@
 # EINF2_TP1_Grupo1
 
-Editor de texto em linha de comandos, escrito em C, para o TP1 da disciplina de Estruturas de Dados (EINF2).
+Editor de texto em linha de comandos feito em C, para o TP1 de Estruturas de Dados.
 
-As linhas do texto são guardadas numa **lista duplamente ligada**, em que cada nó guarda o texto de uma linha e as ligações para a linha anterior e a seguinte. O ponteiro `editor` aponta para a linha atual, que funciona como cursor.
+Turma: EINF3_T2 – Engenharia Informática
 
-Para a opção _Desfazer_ existe um **histórico em pilha** (`Historico`). Antes de cada inserção ou remoção é guardada no topo da pilha uma cópia completa do texto. Desfazer tira a última cópia da pilha e repõe-na.
+Grupo:
 
-## Estrutura do projeto
-
-| Ficheiro     | Conteúdo                                                   |
-| ------------ | ---------------------------------------------------------- |
-| `main.c`     | Menu principal e ciclo de interação com o utilizador       |
-| `editor.h`   | Declaração dos tipos (`Editor`, `Historico`) e das funções |
-| `editor.c`   | Definição das estruturas e implementação das operações     |
-| `.gitignore` | Ignora binários compilados e ficheiros de IDE/sistema      |
+- Hercules Vanda – 20250168
+- Irene Perez – 20250460
+- Victor Kangombe – 20221987
 
 ## Compilar e executar
 
@@ -22,73 +17,44 @@ gcc -Wall -Wextra -o editor main.c editor.c
 ./editor
 ```
 
-## Funcionalidades
+## Ficheiros
 
-| Opção | Operação                                           | Estado          |
-| :---: | -------------------------------------------------- | --------------- |
-|   1   | Inserir nova linha (antes / depois da linha atual) | Implementado    |
-|   2   | Mover cursor                                       | Implementado    |
-|   3   | Apagar linha                                       | Implementado    |
-|   4   | Editar linha                                       | Implementado    |
-|   5   | Duplicar linha                                     | Por implementar |
-|   6   | Trocar linha                                       | Implementado    |
-|   7   | Desfazer                                           | Implementado    |
-|   8   | Apresentar                                         | Implementado    |
-|   9   | Sair                                               | Implementado    |
+- `main.c` – menu principal
+- `editor.h` – cores e declaração dos tipos e funções
+- `editor.c` – estruturas e implementação das operações
 
-Na opção **Apresentar**, as linhas aparecem numeradas e a linha atual (cursor) aparece marcada com `||`:
+## Como funciona
 
-```
-1 | primeira linha
-2 || linha atual
-3 | terceira linha
-```
+Cada linha do texto é um nó de uma lista duplamente ligada (`Editor`), com o texto e as ligações para a linha anterior e a seguinte. O ponteiro `editor` aponta para a linha atual, que serve de cursor.
 
-Comportamento do cursor:
+Para o Desfazer usamos uma pilha (`Historico`). Antes de inserir ou apagar, guardamos uma cópia de todo o texto no topo da pilha. Desfazer tira essa cópia e repõe-na.
 
-- **Inserir antes**: o cursor fica na linha onde estava.
-- **Inserir depois**: o cursor passa para a nova linha.
-- **Apagar**: o cursor passa para a linha anterior ou, se não houver, para a seguinte.
+As estruturas estão definidas em `editor.c`, por isso o `main.c` só mexe no editor através das funções de `editor.h`.
 
-## Estruturas de dados
+## Menu
 
-```c
-typedef struct editor {
-    char      *texto;   // conteúdo da linha
-    Editor    *prox;    // linha seguinte
-    Editor    *ant;     // linha anterior
-} Editor;
+1. Inserir nova linha, antes ou depois da atual. O cursor passa para a linha nova.
+2. Mover cursor uma linha para cima ou para baixo.
+3. Apagar linha. O cursor vai para a linha anterior ou, se não houver, para a seguinte.
+4. Editar linha.
+5. Duplicar linha (ainda não implementado, está comentado no `main.c`).
+6. Trocar a linha atual com a de cima ou a de baixo. O cursor fica na mesma posição.
+7. Desfazer.
+8. Apresentar o texto. As linhas aparecem numeradas e a atual fica realçada a azul.
+9. Sair. Liberta a memória do editor e do histórico.
 
-typedef struct ht {
-    Editor    *versao;  // cópia do texto, com o cursor na linha que estava ativa
-    Historico *prox;    // versão anterior na pilha
-} Historico;
-```
+## Cores
 
-As estruturas estão definidas em `editor.c` e o `editor.h` só as declara (tipos opacos). Assim, o `main.c` só pode manipular o editor através das funções públicas.
+As cores são códigos ANSI definidos em `editor.h`: vermelho para erros, verde para sucesso, azul para títulos e branco para as opções. A linha atual usa `HILIHGT` (branco sobre azul).
 
-## Funções
-
-| Função                                             | Descrição                                                         |
-| -------------------------------------------------- | ----------------------------------------------------------------- |
-| `inserirNovaLinha`                                 | Pergunta a posição e o texto, guarda o histórico e insere a linha |
-| `inserirNovaLinhaAntes` / `inserirNovaLinhaDepois` | Inserem um nó antes / depois da linha atual                       |
-| `apagarLinha`                                      | Guarda o histórico e remove a linha atual                         |
-| `editarLinha`                                      | Substitui o texto da linha atual                                  |
-| `desfazer`                                         | Repõe a última versão guardada no histórico                       |
-| `adicionarHistorico`                               | Faz uma cópia completa da lista e coloca-a no topo da pilha       |
-| `apresentar`                                       | Mostra todas as linhas, a começar pela primeira                   |
-
-Estão declaradas em `editor.h` mas ainda não estão implementadas: `moverCursor`, `moverParaCima`, `moverParaBaixo`, `duplicarLinha`, `trocarLinhas`, `trocarLinhasCima`, `trocarLinhaBaixo` e `remover`.
+As mensagens são escritas com `mensagem(cor, texto)`. A cor vai sempre primeiro.
 
 ## Problemas conhecidos
 
-- **Desfazer com o histórico vazio termina o programa com _segfault_.** Em `desfazer`, a condição `!historico && !*historico` devia ser `!historico || !*historico`. Além disso, a função devia devolver o `editor` atual em vez de `NULL`.
-- **A opção Sair mostra também "Opcao inválida".** Falta um `break` no `case 9` de `main.c`.
-- **`apagarLinha` deixa a lista inconsistente.** Não atualiza `prox->ant` da linha seguinte e não liberta `aux->texto`.
-- **Fugas de memória.**
-  - `editarLinha` não liberta o texto antigo.
-  - Ao sair, o editor e o histórico não são libertados: `removerHistorico` existe mas ainda não é usado.
-- **`adicionarHistorico` verifica a alocação errada.** Testa `novo` em vez de `novoEditor`.
-- **`adicionarHistorico` ainda tem uma mensagem de depuração (`printf`)** que deve ser removida.
-- **Inserir a primeira linha não fica no histórico**, porque com o editor vazio não é guardada nenhuma versão. Por isso, essa inserção não pode ser desfeita.
+- Desfazer com o histórico vazio devolve `NULL` e perde o texto atual.
+- A primeira linha inserida não fica no histórico, por isso não pode ser desfeita.
+- Uma opção inválida em Inserir cria na mesma uma entrada no histórico.
+- Editar e trocar linhas não ficam no histórico.
+- `editarLinha` não liberta o texto antigo.
+- `adicionarHistorico` verifica `novo` em vez de `novoEditor` depois do `malloc`.
+- Ao mover o cursor para além da primeira ou da última linha, a mensagem de erro é apagada e aparece "Linha movida com sucesso". A mensagem de `moverParaBaixo` diz "acima" em vez de "abaixo".
