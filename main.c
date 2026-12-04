@@ -23,9 +23,9 @@ int main(void) {
         case 1:
             editor = inserirNovaLinha(editor, &historico);
             break;
-        // case 2:
-        //     editor = moverCursor(editor);
-        //     break;
+        case 2:
+            editor = moverCursor(editor);
+            break;
         case 3:
             editor = apagarLinha(editor, &historico);
             break;

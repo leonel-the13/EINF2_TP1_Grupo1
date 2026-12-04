@@ -27,11 +27,11 @@ gcc -Wall -Wextra -o editor main.c editor.c
 | Opção | Operação                                           | Estado          |
 | :---: | -------------------------------------------------- | --------------- |
 |   1   | Inserir nova linha (antes / depois da linha atual) | Implementado    |
-|   2   | Mover cursor                                       | Por implementar |
+|   2   | Mover cursor                                       | Implementado    |
 |   3   | Apagar linha                                       | Implementado    |
 |   4   | Editar linha                                       | Implementado    |
 |   5   | Duplicar linha                                     | Por implementar |
-|   6   | Trocar linha                                       | Implementado |
+|   6   | Trocar linha                                       | Implementado    |
 |   7   | Desfazer                                           | Implementado    |
 |   8   | Apresentar                                         | Implementado    |
 |   9   | Sair                                               | Implementado    |
