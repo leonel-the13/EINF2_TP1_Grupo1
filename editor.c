@@ -173,9 +173,11 @@ Editor  *apagarLinha(Editor *editor, Historico **historico){
         if(editor->ant) {
             editor = editor->ant;
             editor->prox = aux->prox;
-        }
-        else  editor = editor->prox;
-        editor->prox->ant = editor->ant;
+            if(aux->prox)  aux->prox->ant = editor;
+        } else if(editor->prox){
+            editor->prox->ant = editor->ant;
+            editor = editor->prox;
+        }else editor=NULL;
         free(aux->texto);
         free(aux);
         printf("Linha apagada com sucesso!\n");
@@ -183,7 +185,7 @@ Editor  *apagarLinha(Editor *editor, Historico **historico){
     return editor;
 }
 Editor  *editarLinha(Editor *editor){
-    if(!editor) printf("ERRO: Nenhuma linha existe ou foi selecionada.");
+    if(!editor) printf("ERRO: Nenhuma linha existe ou foi selecionada.\n");
     else{
         char texto[1001];
         printf("Digite o novo texto: ");
@@ -193,9 +195,45 @@ Editor  *editarLinha(Editor *editor){
     }
     return editor;
 }
+Editor *moverParaCima(Editor *editor){
+    if(editor->ant) return editor->ant;
+    else printf("ERRO: Não existe nenhuma linha acima da atual.\n");
+    return editor;
+}
+Editor      *moverParaBaixo(Editor *editor){
+    if(editor->prox) return editor->prox;
+    else printf("ERRO: Não existe nenhuma linha acima da atual.\n");
+    return editor;
+}
+Editor  *moverCursor(Editor *editor){
+    if(!editor){
+        printf("ERRO: Nenhuma linha existe ou foi selecionada.");
+    }else{
+        int op=0;
+        printf("\t========== MOVER CURSOR =========\n\n");
+        printf("1 - Antes.\n");
+        printf("2 - Depois.\n");
+        printf("Escolha uma opcao: ");
+        scanf("%d", &op);
+        
+        switch (op)
+        {
+            case 1:
+                editor = moverParaCima(editor);
+                break;
+            case 2:
+                editor = moverParaBaixo(editor);
+                break;
+            default:
+                printf("Opcao Invalida!\n");
+                return editor;
+        }
+    }
+    return editor;
+}
 Editor  *trocarLinhasCima(Editor *editor){
     if(!editor->ant){
-        printf("ERRO: Não existe nenhuma linha acima para fazer a troca.");
+        printf("ERRO: Não existe nenhuma linha acima para fazer a troca.\n");
     }else{
         Editor *aux=editor->ant;
         if(aux->ant) aux->ant->prox=editor;
