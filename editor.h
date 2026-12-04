@@ -15,7 +15,7 @@ Editor      *inserirNovaLinhaDepois(Editor *editor, char *texto);
 Editor      *moverParaCima(Editor *editor);
 Editor      *moverParaBaixo(Editor *editor);
 Editor      *trocarLinhasCima(Editor *editor);
-Editor      *trocarLinhaBaixo(Editor *editor);
+Editor      *trocarLinhasBaixo(Editor *editor);
 Historico   *adicionarHistorico(Historico *h, Editor *editor);
 
 // Funções principais

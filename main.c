@@ -35,9 +35,9 @@ int main(void) {
         // case 5:
         //     editor = duplicarLinha(editor);
         //     break;
-        // case 6:
-        //     editor = moverCursor(editor);
-        //     break;
+         case 6:
+            editor = trocarLinhas(editor);
+            break;
         case 7:
             editor = desfazer(editor, &historico);
             break;

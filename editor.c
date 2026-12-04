@@ -193,6 +193,62 @@ Editor  *editarLinha(Editor *editor){
     }
     return editor;
 }
+Editor  *trocarLinhasCima(Editor *editor){
+    if(!editor->ant){
+        printf("ERRO: Não existe nenhuma linha acima para fazer a troca.");
+    }else{
+        Editor *aux=editor->ant;
+        if(aux->ant) aux->ant->prox=editor;
+        if(editor->prox) editor->prox->ant=aux;
+        editor->ant=aux->ant;
+        aux->prox=editor->prox;
+        editor->prox=aux;
+        aux->ant=editor;
+        return aux;
+    }
+    return editor;
+}
+Editor *trocarLinhasBaixo(Editor *editor){
+    if(!editor->prox){
+        printf("ERRO: Não existe nenhuma linha abaixo para fazer a troca.");
+    }else{
+        Editor *aux=editor->prox;
+        if(editor->ant) editor->ant->prox=aux;
+        if(aux->prox) aux->prox->ant=editor;
+        aux->ant=editor->ant;
+        editor->prox=aux->prox;
+        aux->prox=editor;
+        editor->ant=aux;
+        return aux;
+    }
+    return editor;
+}
+Editor  *trocarLinhas(Editor *editor){
+    if(!editor){
+        printf("ERRO: Nenhuma linha existe ou foi selecionada.");
+    }else{
+        int op=0;
+        printf("\t========== TROCAR LINHAS =========\n\n");
+        printf("1 - Antes.\n");
+        printf("2 - Depois.\n");
+        printf("Escolha uma opcao: ");
+        scanf("%d", &op);
+        
+        switch (op)
+        {
+            case 1:
+                editor = trocarLinhasCima(editor);
+                break;
+            case 2:
+                editor = trocarLinhasBaixo(editor);
+                break;
+            default:
+                printf("Opcao Invalida!\n");
+                return editor;
+        }
+    }
+    return editor;
+}
 
 void    apresentar(Editor *editor) {
     Editor *aux = editor;
