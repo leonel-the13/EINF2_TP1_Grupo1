@@ -330,13 +330,8 @@ void    apresentar(Editor *editor) {
     int i = 1;
     while (aux != NULL)
     {
-<<<<<<< HEAD
-        if(aux==editor)  printf("\033[1;34m%d | %s\033[0m\n", i, aux->texto);
-        else  printf("%d | %s\n", i, aux->texto);
-=======
         if(aux==editor)  printf("%s%d | %s%s\n",HILIHGT , i, aux->texto, REPOR);
         else  printf("%s%d | %s%s\n", BRANCO, i, aux->texto, REPOR);
->>>>>>> 7b083c8 (ajustes no main e mensagem personalizadas ja foram feitas)
         i++;
         aux = aux->prox;
     }
