@@ -174,13 +174,13 @@ Editor *inserirNovaLinha(Editor *editor, Historico **historico) {
     switch (op)
     {
         case 1:
-            printf("Digite o texto: ");
+            printf("%sDigite o texto: ", BRANCO);
             scanf(" %1000[^\n]", texto);
             *historico = adicionarHistorico(*historico, editor);
             editor = inserirNovaLinhaAntes(editor, texto);
             break;
         case 2:
-            printf("Digite o texto: ");
+            printf("%sDigite o texto: ", BRANCO);
             scanf(" %1000[^\n]", texto);
             *historico = adicionarHistorico(*historico, editor);
             editor = inserirNovaLinhaDepois(editor, texto);
@@ -224,7 +224,8 @@ Editor  *editarLinha(Editor *editor){
     }
     else{
         char texto[1001];
-        printf("Digite o novo texto: ");
+        printf("%sLinha atual: %s\n", BRANCO, editor->texto),
+        printf("%sDigite o novo texto: ", BRANCO);
         scanf(" %1000[^\n]", texto);
         free(editor->texto);
         editor->texto = strdup(texto);
@@ -308,7 +309,7 @@ Editor  *trocarLinhasCima(Editor *editor){
         aux->ant=editor;
         printf(LIMPAR);
         mensagem(VERDE, "SUCESSO: Linhas trocadas com sucesso!\n");
-        return aux;
+        return editor;
     }
     return editor;
 }
@@ -326,7 +327,7 @@ Editor *trocarLinhasBaixo(Editor *editor){
         editor->ant=aux;
         printf(LIMPAR);
         mensagem(VERDE, "SUCESSO: Linhas trocadas com sucesso!\n");
-        return aux;
+        return editor;
     }
     return editor;
 }
@@ -337,8 +338,8 @@ Editor  *trocarLinhas(Editor *editor){
     }else{
         int op=0;
         mensagem(AZUL,"\t========== TROCAR LINHAS =========\n\n");
-        mensagem(BRANCO, "1 - Antes.\n");
-        mensagem(BRANCO, "2 - Depois.\n");
+        mensagem(BRANCO, "1 - Trocar com a linha acima.\n");
+        mensagem(BRANCO, "2 - Trocar com a linha abaixo.\n");
         mensagem(BRANCO, "Escolha uma opcao: ");
         op = lerOpcao();
         
@@ -362,7 +363,7 @@ Editor  *trocarLinhas(Editor *editor){
 void    apresentar(Editor *editor) {
     Editor *aux = editor;
     if(!editor){
-        printf("**Editor vazio.\n");
+        printf("%s**Editor vazio.\n", BRANCO);
         return;
     }
     while (aux != NULL && aux->ant != NULL) aux = aux->ant;
