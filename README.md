@@ -13,7 +13,7 @@ Grupo:
 ## Compilar e executar
 
 ```bash
-gcc -Wall -Wextra -o editor main.c editor.c
+gcc -Wall -Wextra -Werror -o editor main.c editor.c
 ./editor
 ```
 
