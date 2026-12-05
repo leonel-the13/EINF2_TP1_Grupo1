@@ -45,16 +45,6 @@ As estruturas estão definidas em `editor.c`, por isso o `main.c` só mexe no ed
 
 ## Cores
 
-As cores são códigos ANSI definidos em `editor.h`: vermelho para erros, verde para sucesso, azul para títulos e branco para as opções. A linha atual usa `HILIHGT` (branco sobre azul).
+As cores são códigos ANSI definidos em `editor.h`: vermelho para erros, verde para sucesso, azul para títulos e branco para as opções. A linha atual usa `HIGHLIGHT` (branco sobre azul).
 
 As mensagens são escritas com `mensagem(cor, texto)`. A cor vai sempre primeiro.
-
-## Problemas conhecidos
-
-- Desfazer com o histórico vazio devolve `NULL` e perde o texto atual.
-- A primeira linha inserida não fica no histórico, por isso não pode ser desfeita.
-- Uma opção inválida em Inserir cria na mesma uma entrada no histórico.
-- Editar e trocar linhas não ficam no histórico.
-- `editarLinha` não liberta o texto antigo.
-- `adicionarHistorico` verifica `novo` em vez de `novoEditor` depois do `malloc`.
-- Ao mover o cursor para além da primeira ou da última linha, a mensagem de erro é apagada e aparece "Linha movida com sucesso". A mensagem de `moverParaBaixo` diz "acima" em vez de "abaixo".

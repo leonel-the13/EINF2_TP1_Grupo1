@@ -12,7 +12,7 @@
 #define VERDE "\033[1;32m"
 #define AZUL "\033[1;34m"
 #define BRANCO "\033[1;37m"
-#define HILIHGT "\033[1;37;44m"
+#define HIGHLIGHT "\033[1;37;44m"
 
 typedef struct ht Historico;
 typedef struct editor Editor;
@@ -39,5 +39,6 @@ int     remover(Editor **editor, Historico **historico);
 void    apresentar(Editor *editor);
 
 void    mensagem(char *cor, char *msg);
+int     lerOpcao(void);
 
 #endif

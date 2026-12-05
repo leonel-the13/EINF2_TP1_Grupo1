@@ -17,7 +17,7 @@ int main(void) {
         mensagem(BRANCO, "8 - Apresentar.\n");
         mensagem(BRANCO, "9 - Sair!\n\n");
         mensagem(BRANCO, "Escolha uma opcao: ");
-        scanf("%d", &op);
+        op = lerOpcao();
         switch (op)
         {
         case 1:

@@ -17,6 +17,16 @@ void mensagem(char *cor, char *msg) {
     printf("%s%s%s", cor, msg, REPOR);
 }
 
+int lerOpcao(void) {
+    int op = 0;
+    if (scanf("%d", &op) != 1) {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+        op = 0;
+    }
+    return op;
+}
+
 static void removerEditor(Editor *editor) {
     Editor *aux = editor;
     if (!editor) return;
@@ -51,7 +61,7 @@ Editor *desfazer(Editor *editor, Historico **historico) {
     if(!historico || !*historico) {
         printf(LIMPAR);
         mensagem(VERMELHO, "ERRO: Nao existe nenhuma historico na fila.\n");
-        return NULL;
+        return editor;
     }
     Historico *aux = *historico;
     *historico = aux->prox;
@@ -67,7 +77,6 @@ Editor *desfazer(Editor *editor, Historico **historico) {
 
 Historico   *adicionarHistorico(Historico *h, Editor *editor)
 {
-    if (!editor) return h;
     Historico *novo = (Historico *)malloc(sizeof(Historico));
     if (!novo) {
         printf(LIMPAR);
@@ -76,13 +85,14 @@ Historico   *adicionarHistorico(Historico *h, Editor *editor)
     }
     novo->versao = NULL;
     novo->prox = h;
+    if (!editor) return novo;
     Editor *aux = editor;
     Editor *ant = NULL;
 
     while (aux->ant != NULL) aux = aux->ant;
     while (aux != NULL) {
         Editor *novoEditor = (Editor *)malloc(sizeof(Editor));
-        if (!novo) {
+        if (!novoEditor) {
             printf(LIMPAR);
             mensagem(VERMELHO, "ERRO: Erro ao alocar memoria!\n");
             return novo;
@@ -160,18 +170,19 @@ Editor *inserirNovaLinha(Editor *editor, Historico **historico) {
     mensagem(BRANCO, "1 - Antes.\n");
     mensagem(BRANCO, "2 - Depois.\n");
     mensagem(BRANCO, "Escolha uma opcao: ");
-    scanf("%d", &op);
-    *historico = adicionarHistorico(*historico, editor);
+    op = lerOpcao();
     switch (op)
     {
         case 1:
             printf("Digite o texto: ");
             scanf(" %1000[^\n]", texto);
+            *historico = adicionarHistorico(*historico, editor);
             editor = inserirNovaLinhaAntes(editor, texto);
             break;
         case 2:
             printf("Digite o texto: ");
             scanf(" %1000[^\n]", texto);
+            *historico = adicionarHistorico(*historico, editor);
             editor = inserirNovaLinhaDepois(editor, texto);
             break;
         default:
@@ -187,7 +198,7 @@ Editor *inserirNovaLinha(Editor *editor, Historico **historico) {
 Editor  *apagarLinha(Editor *editor, Historico **historico){
     if(!editor) {
         printf(LIMPAR);
-        printf("ERRO: Nenhuma linha existe ou foi selecionada.");
+        mensagem(VERMELHO, "ERRO: Nenhuma linha existe ou foi selecionada.\n");
     }else{
         *historico = adicionarHistorico(*historico, editor);
         Editor *aux = editor;
@@ -215,6 +226,7 @@ Editor  *editarLinha(Editor *editor){
         char texto[1001];
         printf("Digite o novo texto: ");
         scanf(" %1000[^\n]", texto);
+        free(editor->texto);
         editor->texto = strdup(texto);
         printf(LIMPAR);
         mensagem(VERDE, "SUCESSO: Linha editada com sucesso!\n");
@@ -223,32 +235,34 @@ Editor  *editarLinha(Editor *editor){
 }
 
 Editor *moverParaCima(Editor *editor){
-    if(editor->ant) return editor->ant;
-    else {
-        printf(LIMPAR);
-        mensagem(VERMELHO, "ERRO: Não existe nenhuma linha acima da atual.\n");
+    printf(LIMPAR);
+    if(editor->ant){
+        mensagem(VERDE, "SUCESSO: Cursor movido com sucesso!\n");
+        return editor->ant;
     }
+    mensagem(VERMELHO, "ERRO: Não existe nenhuma linha acima da atual.\n");
     return editor;
 }
 Editor      *moverParaBaixo(Editor *editor){
-    if(editor->prox) return editor->prox;
-    else {
-        printf(LIMPAR);
-        mensagem(VERMELHO, "ERRO: Não existe nenhuma linha acima da atual.\n");
+    printf(LIMPAR);
+    if(editor->prox){
+        mensagem(VERDE, "SUCESSO: Cursor movido com sucesso!\n");
+        return editor->prox;
     }
+    mensagem(VERMELHO, "ERRO: Não existe nenhuma linha abaixo da atual.\n");
     return editor;
 }
 Editor  *moverCursor(Editor *editor){
     if(!editor) {
         printf(LIMPAR);
-        mensagem(VERMELHO, "ERRO: Nenhuma linha existe ou foi selecionada.");
+        mensagem(VERMELHO, "ERRO: Nenhuma linha existe ou foi selecionada.\n");
     }else{
         int op=0;
         mensagem(AZUL, "\t========== MOVER CURSOR =========\n\n");
         mensagem(BRANCO, "1 - Mover para cima.\n");
         mensagem(BRANCO, "2 - Mover para baixo.\n");
         mensagem(BRANCO, "Escolha uma opcao: ");
-        scanf("%d", &op);
+        op = lerOpcao();
         
         switch (op)
         {
@@ -264,8 +278,6 @@ Editor  *moverCursor(Editor *editor){
                 return editor;
         }
     }
-    printf(LIMPAR);
-    mensagem(VERDE, "SUCESSO: Linha movida com sucesso!\n");
     return editor;
 }
 
@@ -281,6 +293,8 @@ Editor  *trocarLinhasCima(Editor *editor){
         aux->prox=editor->prox;
         editor->prox=aux;
         aux->ant=editor;
+        printf(LIMPAR);
+        mensagem(VERDE, "SUCESSO: Linhas trocadas com sucesso!\n");
         return aux;
     }
     return editor;
@@ -297,6 +311,8 @@ Editor *trocarLinhasBaixo(Editor *editor){
         editor->prox=aux->prox;
         aux->prox=editor;
         editor->ant=aux;
+        printf(LIMPAR);
+        mensagem(VERDE, "SUCESSO: Linhas trocadas com sucesso!\n");
         return aux;
     }
     return editor;
@@ -311,7 +327,7 @@ Editor  *trocarLinhas(Editor *editor){
         mensagem(BRANCO, "1 - Antes.\n");
         mensagem(BRANCO, "2 - Depois.\n");
         mensagem(BRANCO, "Escolha uma opcao: ");
-        scanf("%d", &op);
+        op = lerOpcao();
         
         switch (op)
         {
@@ -340,7 +356,7 @@ void    apresentar(Editor *editor) {
     int i = 1;
     while (aux != NULL)
     {
-        if(aux==editor)  printf("%s%d | %s%s\n",HILIHGT , i, aux->texto, REPOR);
+        if(aux==editor)  printf("%s%d | %s%s\n", HIGHLIGHT, i, aux->texto, REPOR);
         else  printf("%s%d | %s%s\n", BRANCO, i, aux->texto, REPOR);
         i++;
         aux = aux->prox;
