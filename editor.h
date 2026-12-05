@@ -33,7 +33,7 @@ Editor  *moverCursor(Editor *editor);
 Editor  *editarLinha(Editor *editor);
 Editor  *apagarLinha(Editor *editor, Historico **historico);
 Editor  *trocarLinhas(Editor *editor);
-Editor  *duplicarLinha(Editor *editor);
+Editor  *duplicarLinha(Editor *editor, Historico **historico);
 Editor  *desfazer(Editor *editor, Historico **historico);
 int     remover(Editor **editor, Historico **historico);
 void    apresentar(Editor *editor);

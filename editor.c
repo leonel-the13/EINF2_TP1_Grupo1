@@ -234,6 +234,19 @@ Editor  *editarLinha(Editor *editor){
     return editor;
 }
 
+Editor  *duplicarLinha(Editor *editor, Historico **historico){
+    if(!editor) {
+        printf(LIMPAR);
+        mensagem(VERMELHO, "ERRO: Nenhuma linha existe ou foi selecionada.\n");
+        return editor;
+    }
+    *historico = adicionarHistorico(*historico, editor);
+    editor = inserirNovaLinhaDepois(editor, editor->texto);
+    printf(LIMPAR);
+    mensagem(VERDE, "SUCESSO: Linha duplicada com sucesso!\n");
+    return editor;
+}
+
 Editor *moverParaCima(Editor *editor){
     printf(LIMPAR);
     if(editor->ant){

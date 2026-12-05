@@ -27,7 +27,7 @@ gcc -Wall -Wextra -o editor main.c editor.c
 
 Cada linha do texto é um nó de uma lista duplamente ligada (`Editor`), com o texto e as ligações para a linha anterior e a seguinte. O ponteiro `editor` aponta para a linha atual, que serve de cursor.
 
-Para o Desfazer usamos uma pilha (`Historico`). Antes de inserir ou apagar, guardamos uma cópia de todo o texto no topo da pilha. Desfazer tira essa cópia e repõe-na.
+Para o Desfazer usamos uma pilha (`Historico`). Antes de inserir, duplicar ou apagar, guardamos uma cópia de todo o texto no topo da pilha. Desfazer tira essa cópia e repõe-na.
 
 As estruturas estão definidas em `editor.c`, por isso o `main.c` só mexe no editor através das funções de `editor.h`.
 
@@ -37,7 +37,7 @@ As estruturas estão definidas em `editor.c`, por isso o `main.c` só mexe no ed
 2. Mover cursor uma linha para cima ou para baixo.
 3. Apagar linha. O cursor vai para a linha anterior ou, se não houver, para a seguinte.
 4. Editar linha.
-5. Duplicar linha (ainda não implementado, está comentado no `main.c`).
+5. Duplicar linha. A cópia fica abaixo da linha atual e o cursor passa para ela.
 6. Trocar a linha atual com a de cima ou a de baixo. O cursor fica na mesma posição.
 7. Desfazer.
 8. Apresentar o texto. As linhas aparecem numeradas e a atual fica realçada a azul.

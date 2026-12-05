@@ -32,10 +32,9 @@ int main(void) {
         case 4:
             editor = editarLinha(editor);
             break;
-        // case 5:
-        //     editor = duplicarLinha(editor);
-        // 
-        //     break;
+        case 5:
+            editor = duplicarLinha(editor, &historico);
+            break;
         case 6:
             editor = trocarLinhas(editor);
             break;
